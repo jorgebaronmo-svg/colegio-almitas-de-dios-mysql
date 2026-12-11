@@ -1,0 +1,22 @@
+# Respaldos generados localmente (no versionar datos sensibles ni volcados pesados)
+backups/
+*.sql.gz
+*.zip
+
+# Archivos de registro (logs)
+*.log
+logs/
+
+# Archivos temporales y del sistema operativo Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.temp
+*.bak
+~$*
+
+# Configuración local de IDEs y MySQL Workbench
+.vscode/
+*.mwb.bak
