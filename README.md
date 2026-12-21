@@ -53,7 +53,16 @@ Abrir **MySQL Workbench** conectado como usuario administrador (`root`) sobre Wi
 ## 3. Respaldo y Recuperación en Windows 11 (PowerShell)
 
 Desde la carpeta raíz del proyecto en PowerShell:
-
+- **Verificar politica de  ejecucion de powershell:**
+Verificar que la politica de ejecucion no este restringida:
+```powershell
+  Get-ExecutionPolicy
+  ```
+Si el comando retorna Restricted, se debe ejecutar el siguiente comando para hacer un bypass temporal:
+```powershell
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  ```
+  
 - **Generar respaldo completo:**
   ```powershell
   .\scripts\backup_colegio.ps1 -User root
