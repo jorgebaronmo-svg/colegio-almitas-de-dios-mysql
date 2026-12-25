@@ -13,7 +13,8 @@ Colegio_Almitas_de_Dios/
 │   ├── 02_seed_data.sql          # Datos institucionales y carga masiva (>= 500 matrículas)
 │   ├── 03_security_audit.sql     # Roles, usuarios locales, REVOKE y triggers de auditoría
 │   ├── 04_automation_events.sql  # Event Scheduler, tabla de resumen y eventos diario/mensual
-│   └── 05_indexes_explain.sql    # Diagnóstico de almacenamiento/memoria e índices + EXPLAIN
+│   ├── 05_indexes_explain.sql    # Diagnóstico de almacenamiento/memoria e índices + EXPLAIN
+│   └── 06_physical_resources.sql # Inspección de InnoDB, tablespaces, archivos .ibd y Buffer Pool
 ├── scripts/
 │   ├── backup_colegio.ps1        # Respaldo lógico completo con marca de tiempo
 │   └── restore_colegio.ps1       # Restauración ante fallos desde archivo .sql
@@ -45,6 +46,7 @@ Abrir **MySQL Workbench** conectado como usuario administrador (`root`) sobre Wi
 3. **`sql/03_security_audit.sql`** — Crea los roles (`rol_docente`, `rol_secretaria`, `rol_consulta_rectoria`), los usuarios locales (`docente_app@localhost`, `secretaria_app@localhost`, `rector_app@localhost`), aplica mínimo privilegio con ejemplo de `REVOKE` y crea los triggers de auditoría sobre `calificaciones`.
 4. **`sql/04_automation_events.sql`** — Activa `event_scheduler = ON`, crea `reportes_resumen_academico` y programa los eventos `evt_resumen_academico_diario` (diario) y `evt_limpieza_auditoria_mensual` (mensual, retención de 180 días).
 5. **`sql/05_indexes_explain.sql`** — Consulta el tamaño en MB de datos/índices, revisa `innodb_buffer_pool_size` y compara el plan `EXPLAIN` de un reporte complejo **sin índices compuestos vs. con índices compuestos**.
+6. **`sql/06_physical_resources.sql`** — Inspecciona el almacenamiento físico (`@@datadir`, `innodb_file_per_table`, tablespaces y archivos `.ibd` en `INFORMATION_SCHEMA.FILES` / `INNODB_TABLESPACES`), ocupación del `Buffer Pool` en RAM y tipos de datos por tabla.
 
 > Todos los scripts son **idempotentes**, por lo que pueden volver a ejecutarse sin generar duplicados ni errores de objetos ya existentes.
 
